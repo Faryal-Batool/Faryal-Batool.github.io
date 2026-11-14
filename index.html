@@ -9,7 +9,7 @@
 <meta content="Faryal Batool — Robotics Researcher" property="og:title"/>
 <meta content="Reliable and safe robotic decision-making, autonomous navigation, perception-informed planning, adaptive robot behaviour, and UAV systems." property="og:description"/>
 <meta content="website" property="og:type"/>
-<meta content="assets/images/faryal-batool.jpg" property="og:image"/>
+<meta content="https://faryal-batool.github.io/assets/images/faryal-batool.jpg" property="og:image"/>
 <title>Faryal Batool | Robotics Researcher</title>
 <link href="assets/images/favicon.svg" rel="icon" type="image/svg+xml"/><link href="styles.css" rel="stylesheet"/></head>
 <body>
@@ -17,9 +17,11 @@
 <header class="site-header" id="top">
 <div class="shell nav-wrap">
 <a aria-label="Faryal Batool home" class="brand" href="#top">FB<span>.</span></a>
-<nav aria-label="Primary navigation" class="nav">
-<a href="#research">Research</a><a href="#thesis">Thesis</a><a href="#publications">Publications</a><a href="#academic-projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
-<button aria-expanded="false" aria-label="Open navigation" class="menu-button">
+<nav aria-label="Primary navigation" class="nav" id="primary-nav">
+<a href="#thesis">Thesis</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#academic-projects">Projects</a><a href="#experience">Work Experience</a><a href="#education">Education</a>
+<details class="nav-more"><summary>More</summary><div class="nav-more-links"><a href="#skills">Technical Toolkit</a><a href="#awards">Awards &amp; Scholarships</a></div></details>
+<a href="#contact">Contact</a></nav>
+<button aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation" class="menu-button" type="button">
 <span></span><span></span><span></span>
 </button>
 </div>
@@ -27,7 +29,7 @@
 <main id="main">
 <section class="hero shell">
 <div class="hero-copy reveal">
-<p class="eyebrow">Robotics · Safe Decision-Making · Perception · Planning</p>
+<p class="eyebrow">Robotics | Safe Decision-Making | Perception | Planning</p>
 <h1>Faryal Batool</h1>
 <h2>Robotics researcher working on autonomous aerial systems</h2>
 <p class="hero-lead research-direction">My research focuses on <strong>reliable and safe robotic decision-making in uncertain and partially observable environments</strong>. I am interested in how robots can use perception to build useful representations of their surroundings, identify what information is still needed, and choose where to move or how to act next. My work spans autonomous navigation, perception-informed planning, adaptive robot behaviour, and UAV systems, particularly in dynamic and human-shared environments.</p>
@@ -59,7 +61,7 @@
 <h2 class="section-title">Master's and bachelor's thesis projects</h2>
 </div>
 <div class="thesis-block reveal">
-<p class="degree-label">Master's Thesis · Skoltech · 2026</p>
+<p class="degree-label">Master's Thesis | Skoltech | 2026</p>
 <h3 class="master-title thesis-name"><span class="title-line">Diffusion-Based Global Path Planning for UAV Swarm Navigation</span><br/><span class="title-line">with Generative Impedance Control</span></h3>
 <div class="thesis-card masters-card">
 <figure class="thesis-figure masters-figure">
@@ -68,20 +70,40 @@
 <div class="masters-copy thesis-copy">
 <p class="thesis-intro">My thesis investigated <strong>safe and adaptive UAV swarm navigation in cluttered indoor environments containing rigid obstacles and humans</strong>.</p>
 <ul class="thesis-bullets">
-<li>Developed an <strong>image-conditioned diffusion planner</strong>, trained on simulated RGB images and transferred zero-shot to real UAVs, that generates collision-aware global trajectories directly from visual observations without requiring an explicit environment map.</li>
-<li>Combined diffusion-based global planning with an <strong>Artificial Potential Field controller</strong> for trajectory tracking and real-time local obstacle avoidance.</li>
-<li>Integrated <strong>VLM–RAG semantic reasoning with adaptive impedance control</strong> to interpret obstacle types and retrieve corresponding impedance parameters, enabling more conservative behaviour near humans while maintaining more efficient motion around rigid obstacles.</li>
-<li>Evaluated <strong>two types of diffusion planners — top-view for long-horizon planning and FPV for short-horizon planning —</strong> on real Crazyflie UAVs. Across <strong>100 real-world runs</strong>, the final framework achieved a <strong>90% success rate</strong>; the top-view planner produced smoother trajectories, while the FPV planner reduced collisions through more conservative local behaviour.</li>
+<li>Developed an <strong>image-conditioned diffusion planner</strong>, trained on A*-generated trajectories from simulated RGB images, to predict global paths through navigable areas without requiring an explicit map during inference.</li>
+<li>Evaluated both a <strong>top-view diffusion planner and an FPV-trained planner transferred zero-shot to top-view imagery</strong>, using two inference passes to generate a complete trajectory with the FPV-trained model.</li>
+<li>Combined diffusion-based global planning with an <strong>Artificial Potential Field (APF) controller</strong> for trajectory tracking and local obstacle avoidance.</li>
+<li>Integrated <strong>VLM–RAG semantic reasoning with adaptive impedance control</strong> to interpret obstacle types and retrieve corresponding impedance parameters from a database, enabling more conservative behaviour near humans while maintaining more efficient motion around rigid obstacles.</li>
+<li>Validated the framework through <strong>100 physical Crazyflie swarm flights</strong>, achieving <strong>92% task success</strong>, stable formation, and no collisions.</li>
 </ul>
 </div>
-</div><p class="masters-contribution research-contribution"><strong>Research contribution.</strong> To our knowledge, this work is the first UAV swarm navigation framework to combine <strong>image-conditioned diffusion-based global planning with semantics-aware adaptive impedance control</strong>, enabling navigation directly from RGB observations while adapting swarm behaviour to the type of obstacle encountered.</p>
+</div>
+<div class="planner-comparison" aria-labelledby="planner-comparison-title">
+<h4 id="planner-comparison-title">Experimental Comparison of Diffusion Planners</h4>
+<p>Two diffusion planners were evaluated using top-view observations. Planner 01 directly generates long-horizon trajectories, while Planner 02 demonstrates zero-shot cross-camera transfer by applying an FPV-trained short-horizon planner to top-view images. Two sequential inference passes extend its planning horizon.</p>
+<div class="planner-grid">
+<figure class="planner-demo">
+<h5>Planner 01 — Top-View Planning</h5>
+<div class="planner-media"><img alt="Planner 01 experimental top-view observation for direct long-horizon diffusion planning" loading="lazy" decoding="async" width="1920" height="1080" data-still-src="assets/images/diffusion-top-view-poster.png" src="assets/images/Diffusion_top_view_inference.gif"/></div>
+<figcaption>Direct long-horizon trajectory generation from top-view observations.</figcaption>
+<p class="planner-detail">Trained and evaluated on top-view observations.</p>
+</figure>
+<figure class="planner-demo">
+<h5>Planner 02 — Zero-Shot Cross-Camera Transfer</h5>
+<div class="planner-media"><img alt="Planner 02 experimental top-view observation evaluated with an FPV-trained short-horizon planner using two sequential inference passes" loading="lazy" decoding="async" width="1920" height="1080" data-still-src="assets/images/diffusion-fpv-transfer-poster.png" src="assets/images/Diffusion_top_view_inference_with_fpv_planning.gif"/></div>
+<figcaption>FPV-trained short-horizon planner applied to top-view observations, using two-stage inference to generate longer trajectories.</figcaption>
+<p class="planner-detail">Evaluated without retraining, allowing reuse when a dedicated top-view planner is unavailable.</p>
+</figure>
+</div>
+</div>
+<p class="masters-contribution research-contribution"><strong>Research contribution.</strong> To our knowledge, this work is the first UAV swarm navigation framework to combine <strong>image-conditioned diffusion-based global planning with semantics-aware adaptive impedance control</strong>, enabling navigation directly from RGB observations while adapting swarm behaviour to the type of obstacle encountered.</p>
 </div>
 <div class="thesis-block reveal thesis-block-gap">
-<p class="degree-label">Bachelor's Capstone · Institute of Space Technology · 2022</p>
+<p class="degree-label">Bachelor's Capstone | Institute of Space Technology | 2022</p>
 <h3 class="thesis-name">Acoustic-Based Drone Detection via Deep Learning</h3>
 <div class="bsc-quadrant-grid"><div class="bsc-quadrant bsc-q1"><figure class="thesis-figure capstone-figure bsc-quadrant-figure">
 <img alt="Proposed framework for the bachelor's acoustic drone detection system" loading="lazy" src="assets/images/Journal%20Proposed%20Framework.png"/>
-</figure></div><div class="bsc-quadrant bsc-q2"><p class="thesis-intro">My bachelor's capstone investigated <strong>low-cost acoustic detection of nearby drones</strong> using embedded sensing and machine learning. I developed a portable system that identifies drone acoustic signatures in real-world environmental sound.</p><ul class="thesis-bullets quadrant-bullets"><li>Built a <strong>portable acoustic drone-detection system</strong> using a ReSpeaker Mic Array v2.0 and Raspberry Pi 3B+ for real-time audio acquisition and onboard processing.</li><li>Extracted <strong>24 Mel-Frequency Cepstral Coefficients (MFCCs)</strong> from recorded audio to represent drone and environmental acoustic signatures.</li></ul></div><div class="bsc-quadrant bsc-q3"><ul class="thesis-bullets quadrant-bullets"><li>Trained and compared <strong>three classifiers — CNN, Multilayer Perceptron, and Balanced Random Forest</strong> — for binary drone detection.</li><li>Deployed the selected <strong>CNN model on the Raspberry Pi</strong>, enabling detection to run locally on low-cost embedded hardware.</li></ul></div><div class="bsc-quadrant bsc-q4"><ul class="thesis-bullets quadrant-bullets"><li>Achieved an <strong>F-score of 85% on real-world evaluation data</strong>, with an end-to-end detection latency of approximately <strong>5–8 s</strong>, and demonstrated short-range detection of medium-sized drones at distances of up to <strong>5 m</strong>.</li></ul></div></div>
+</figure></div><div class="bsc-quadrant bsc-q2"><p class="thesis-intro">My bachelor's capstone investigated <strong>low-cost acoustic detection of nearby drones</strong> using embedded sensing and machine learning. I developed a portable system that identifies drone acoustic signatures in real-world environmental sound.</p><ul class="thesis-bullets quadrant-bullets"><li>Built a <strong>portable acoustic drone-detection system</strong> using a ReSpeaker Mic Array v2.0 and Raspberry Pi 3B+ for real-time audio acquisition and onboard processing.</li><li>Extracted <strong>26 Mel-Frequency Cepstral Coefficients (MFCCs)</strong> from recorded audio to represent drone and environmental acoustic signatures.</li></ul></div><div class="bsc-quadrant bsc-q3"><ul class="thesis-bullets quadrant-bullets"><li>Trained and compared <strong>three classifiers — CNN, Multilayer Perceptron, and Balanced Random Forest</strong> — for binary drone detection.</li><li>Deployed the selected <strong>CNN model on the Raspberry Pi</strong>, enabling detection to run locally on low-cost embedded hardware.</li></ul></div><div class="bsc-quadrant bsc-q4"><ul class="thesis-bullets quadrant-bullets"><li>Achieved an <strong>F1-score of 85% on real-world evaluation data</strong>, with a prediction time of approximately <strong>4–8 seconds</strong>, and demonstrated short-range detection of medium-sized drones at distances of up to <strong>5 m</strong>.</li></ul></div></div>
 </div>
 </div>
 </section>
@@ -92,10 +114,21 @@
 <h2 class="section-title">Papers and research systems</h2>
 </div>
 </div>
+<article class="featured-work text-feature reveal">
+<div class="work-copy">
+<div class="work-meta"><span>2026</span><span>Agentic reasoning | Multi-view planning</span></div>
+<h3>AgenticDiffusion — Multi-View UAV Navigation</h3>
+<p class="work-subtitle">Multi-View Reasoning with View-Conditioned Diffusion Planning for Vision-Based UAV Navigation</p>
+</div>
+<div class="work-copy">
+<p>Developed an agentic vision-language framework that selects between onboard first-person and external top-view observations for each target, localizes targets, and determines the order of multi-goal UAV missions.</p>
+<p>Integrated view-conditioned diffusion planners for long- and short-horizon navigation with an NMPC execution pipeline. The framework achieved <strong>80% success in physical indoor experiments across four scenarios</strong> and approximately <strong>90% success in outdoor simulation</strong>.</p>
+</div>
+</article>
 <article class="featured-work reveal">
 <div class="work-visual architecture"><img alt="ImpedanceGPT system architecture" loading="lazy" src="assets/images/impedancegpt-architecture.png"/></div>
 <div class="work-copy">
-<div class="work-meta"><span>IROS 2025</span><span>VLM · RAG · Swarm control</span></div>
+<div class="work-meta"><span>IROS 2025</span><span>VLM | RAG | Swarm control</span></div>
 <h3>ImpedanceGPT</h3>
 <p class="work-subtitle">VLM-driven Impedance Control of Swarm of Mini-drones for Intelligent Navigation in Dynamic Environment</p>
 <p>A <strong>VLM interprets the obstacle type and arrangement from a top-view image</strong>, and RAG retrieves the corresponding impedance-control parameters for adaptive swarm navigation. The framework was demonstrated in environments containing <strong>one obstacle category at a time—either hard obstacles or humans—</strong>allowing the swarm to adjust speed and safety margins accordingly.</p>
@@ -110,7 +143,7 @@
 <article class="featured-work reverse reveal">
 <div class="work-visual architecture"><img alt="ImpedanceDiffusion system architecture" loading="lazy" src="assets/images/impedancediffusion-architecture.png"/></div>
 <div class="work-copy">
-<div class="work-meta"><span>ICUAS 2026</span><span>Diffusion planning · Adaptive impedance</span></div>
+<div class="work-meta"><span>ICUAS 2026</span><span>Diffusion planning | Adaptive impedance</span></div>
 <h3>ImpedanceDiffusion</h3>
 <p class="work-subtitle">Diffusion-Based Global Path Planning for UAV Swarm Navigation with Generative Impedance Control</p>
 <p>An <strong>image-conditioned diffusion model generates global UAV trajectories directly from RGB observations</strong>, while APF provides reactive tracking and local obstacle avoidance. Unlike ImpedanceGPT, the framework supports <strong>mixed environments containing both hard obstacles and humans simultaneously</strong>, with VLM–RAG selecting obstacle-specific impedance parameters during execution.</p>
@@ -125,10 +158,11 @@
 <article class="featured-work reveal">
 <div class="work-visual architecture"><img alt="HumanDiffusion system architecture" loading="lazy" src="assets/images/humandiffusion-architecture.png"/></div>
 <div class="work-copy">
-<div class="work-meta"><span>HRI 2026</span><span>Human-conditioned navigation</span></div>
+<div class="work-meta"><span>HRI Companion 2026 (Late Breaking Report)</span><span>Human-conditioned navigation</span></div>
 <h3>HumanDiffusion</h3>
 <p class="work-subtitle">A Vision-Based Diffusion Trajectory Planner with Human-Conditioned Goals for Search and Rescue UAV</p>
-<p><strong>YOLO-11 detects a person and automatically converts their location into a navigation goal</strong>, while an image-conditioned diffusion model generates the UAV trajectory directly from RGB observations. The resulting path is projected into 3D and executed for human-assistance and medical-delivery tasks.</p>
+<p>HumanDiffusion combines <strong>YOLO-11 human detection with image-conditioned diffusion planning</strong> to generate navigation goals and pixel-space trajectories directly from RGB observations, without requiring a prior map.</p>
+<p>Trained on <strong>9,800 A*-generated trajectories</strong> from simulated environments, the planner was deployed on a physical UAV for human-assistance tasks, achieving <strong>80% success across 20 indoor accident-response and search-and-locate trials</strong>.</p>
 <div class="link-row">
 <a href="https://doi.org/10.1145/3776734.3794549" rel="noopener" target="_blank">DOI ↗</a>
 <a href="https://arxiv.org/abs/2601.14973" rel="noopener" target="_blank">arXiv ↗</a>
@@ -155,6 +189,7 @@
 <p class="card-subtitle">Revolutionising Autonomous Drone Training with Diffusion Models Generating FPV Video</p>
 <p>Given an FPV image and flight instruction, a reasoning model defines the maneuver and a <strong>video diffusion model generates the expected future flight video</strong>. Visual odometry converts the generated video into 3D trajectories and state-action data that can be used to train autonomous UAV policies.</p>
 <div class="link-row compact">
+<a href="https://doi.org/10.1109/ICRA57385.2026.11696786" rel="noopener" target="_blank">DOI ↗</a>
 <a href="https://arxiv.org/abs/2509.14082" rel="noopener" target="_blank">arXiv ↗</a>
 <a class="video-link" href="https://www.youtube.com/watch?v=ff44_Lwpe6w" rel="noopener" target="_blank"><span class="play-dot">▶</span> Watch demo</a>
 </div>
@@ -202,6 +237,7 @@
 <h2 class="section-title">Peer-reviewed research</h2>
 </div>
 </div>
+<p class="authorship-note">* Equal contribution / shared first authorship.</p>
 <div class="publication-list">
 <article class="publication reveal">
 <div class="pub-year">2026</div>
@@ -217,7 +253,7 @@
 <div>
 <h3>HumanDiffusion: A Vision-Based Diffusion Trajectory Planner with Human-Conditioned Goals for Search and Rescue UAV</h3>
 <p><strong>F. Batool</strong>, I. Zhura, V. Serpiva, R. A. Khan, I. Valuev, I. Tokmurziyev, D. Tsetserukou</p>
-<p class="venue">ACM/IEEE International Conference on Human-Robot Interaction (HRI), 2026</p>
+<p class="venue">ACM/IEEE International Conference on Human-Robot Interaction — HRI Companion 2026 (Late Breaking Report)</p>
 <div class="publication-links"><a href="https://doi.org/10.1145/3776734.3794549" rel="noopener" target="_blank">DOI ↗</a><a href="https://arxiv.org/abs/2601.14973" rel="noopener" target="_blank">arXiv ↗</a></div>
 </div>
 </article>
@@ -235,8 +271,8 @@
 <div>
 <h3>FlightDiffusion: Revolutionising Autonomous Drone Training with Diffusion Models Generating FPV Video</h3>
 <p>V. Serpiva*, A. Lykov*, <strong>F. Batool</strong>, V. Kozlovskiy, M. Altamirano Cabrera, D. Tsetserukou</p>
-<p class="venue">IEEE International Conference on Robotics and Automation (ICRA), 2026 — accepted</p>
-<div class="publication-links"><a href="https://arxiv.org/abs/2509.14082" rel="noopener" target="_blank">arXiv ↗</a></div>
+<p class="venue">IEEE International Conference on Robotics and Automation (ICRA), 2026</p>
+<div class="publication-links"><a href="https://doi.org/10.1109/ICRA57385.2026.11696786" rel="noopener" target="_blank">DOI ↗</a><a href="https://arxiv.org/abs/2509.14082" rel="noopener" target="_blank">arXiv ↗</a></div>
 </div>
 </article>
 <article class="publication reveal">
@@ -271,7 +307,7 @@
 <div>
 <h3>Acoustic Based Drone Detection Via Machine Learning</h3>
 <p>C. A. Ahmed*, <strong>F. Batool*</strong>, W. Haider*, M. Asad, S. H. Raza Hamdani</p>
-<p class="venue">2022 International Conference on IT and Industrial Technologies (ICIT), pp. 01–06</p>
+<p class="venue">International Conference on IT and Industrial Technologies (ICIT), 2022, pp. 01–06</p>
 <div class="publication-links"><a href="https://doi.org/10.1109/ICIT56493.2022.9989229" rel="noopener" target="_blank">DOI ↗</a></div>
 </div>
 </article>
@@ -284,11 +320,12 @@
 <p class="section-kicker">Academic &amp; course projects</p>
 <h2 class="section-title">Robotics, control, planning, and simulation projects</h2>
 </div>
+<button class="button ghost media-toggle" id="media-toggle" type="button" aria-pressed="false" hidden>Pause demonstrations</button>
 </div>
 <div class="academic-grid media-project-grid">
 <article class="academic-card visual-card reveal ultrasonic-card media-card">
 <div class="project-media">
-<video aria-label="Ultrasonic obstacle avoidance UAV demonstration" autoplay loop muted playsinline preload="metadata">
+<video controls poster="assets/images/ultrasonic-obstacle-avoidance.webp" aria-label="Ultrasonic obstacle avoidance UAV demonstration" autoplay loop muted playsinline preload="metadata">
 <source src="assets/media/industrial_immersion.mp4" type="video/mp4"/>
 </video>
 </div>
@@ -300,37 +337,37 @@
 <li>Implemented reactive navigation behaviours, including <strong>emergency stopping for isolated obstacles</strong> and <strong>stop-and-slide avoidance for large wall-like obstacles</strong>.</li>
 <li>Validated the system in a <strong>Vicon motion-capture environment</strong>, achieving an <strong>80% detection success rate for wide obstacles</strong> and an average stopping accuracy of <strong>&plusmn;0.15 m</strong>.</li>
 </ol>
-<div class="tech-line">ArduPilot · Orange Pi · Ultrasonic sensing · Vicon · Obstacle avoidance</div>
+<div class="tech-line">ArduPilot | Orange Pi | Ultrasonic sensing | Vicon | Obstacle avoidance</div>
 <div class="link-row compact"><a href="https://github.com/Faryal-Batool/ultrasonic-obstacle-avoidance-uav" rel="noopener" target="_blank">Code ↗</a></div>
 </div>
 </article>
 <article class="academic-card media-card reveal">
 <div class="project-media">
-<img alt="Animated quadcopter nonlinear MPC obstacle-avoidance demonstration" data-awaiting-gif="true" data-gif-slot="quadcopter-nmpc" loading="lazy" src="assets/images/NMPC_project.gif"/>
+<img alt="Animated quadcopter nonlinear MPC obstacle-avoidance demonstration" data-still-src="assets/images/quadcopter-nmpc-preview.png" loading="lazy" src="assets/images/NMPC_project.gif"/>
 </div>
 <div class="academic-body">
 <span class="academic-number">02</span>
 <h3>Quadcopter Nonlinear MPC</h3>
 <p>Implemented a 12-state quadrotor model and nonlinear model predictive controller using CasADi and multiple shooting, including obstacle-avoidance constraints and RK4 simulation.</p>
-<div class="tech-line">CasADi · NMPC · IPOPT · RK4 · UAV dynamics</div>
+<div class="tech-line">CasADi | NMPC | IPOPT | RK4 | UAV dynamics</div>
 <div class="link-row compact"><a href="https://github.com/Faryal-Batool/drone_mpc" rel="noopener" target="_blank">Code ↗</a></div>
 </div>
 </article>
 <article class="academic-card media-card reveal">
 <div class="project-media">
-<img alt="Animated informed RRT star path-planning demonstration" data-awaiting-gif="true" data-gif-slot="rrt-family" loading="lazy" src="assets/images/Informed_RRT_star.gif"/>
+<img alt="Animated informed RRT star path-planning demonstration" data-still-src="assets/images/rrt-family-preview.png" loading="lazy" src="assets/images/Informed_RRT_star.gif"/>
 </div>
 <div class="academic-body">
 <span class="academic-number">03</span>
 <h3>RRT Family Algorithms</h3>
 <p>Implemented and studied sampling-based motion-planning methods from the RRT family, including path improvement and informed sampling strategies.</p>
-<div class="tech-line">RRT · RRT* · Informed RRT* · Motion planning</div>
+<div class="tech-line">RRT | RRT* | Informed RRT* | Motion planning</div>
 <div class="link-row compact"><a href="https://github.com/Faryal-Batool/RRT_family_algorithms" rel="noopener" target="_blank">Code ↗</a></div>
 </div>
 </article>
 <article class="academic-card media-card reveal">
 <div class="project-media">
-<video autoplay="" loop="" muted="" playsinline="" poster="assets/images/unity-multi-robot-delivery-poster.jpg" preload="metadata">
+<video aria-label="Unity autonomous multi-robot delivery demonstration" controls autoplay="" loop="" muted="" playsinline="" poster="assets/images/unity-multi-robot-delivery-poster.jpg" preload="metadata">
 <source src="assets/media/unity-multi-robot-delivery.mp4" type="video/mp4"/>
 </video>
 </div>
@@ -338,12 +375,12 @@
 <span class="academic-number">04</span>
 <h3>Unity-Based Autonomous Multi-Robot Delivery System</h3>
 <p>Developed a Unity multi-robot delivery environment with task execution, navigation, charging behaviour, and autonomous task interruption and resumption.</p>
-<div class="tech-line">Unity · NavMesh · Multi-robot navigation · Delivery system · UI control</div>
+<div class="tech-line">Unity | NavMesh | Multi-robot navigation | Delivery system | UI control</div>
 </div>
 </article>
 <article class="academic-card media-card reveal">
 <div class="project-media">
-<video autoplay="" loop="" muted="" playsinline="" poster="assets/images/vln-dataset-collection-poster.jpg" preload="metadata">
+<video aria-label="Unity vision-language navigation dataset collection demonstration" controls autoplay="" loop="" muted="" playsinline="" poster="assets/images/vln-dataset-collection-poster.jpg" preload="metadata">
 <source src="assets/media/vln-dataset-collection.mp4" type="video/mp4"/>
 </video>
 </div>
@@ -351,7 +388,7 @@
 <span class="academic-number">05</span>
 <h3>Dataset Collection in Unity for Path Generation through VLN</h3>
 <p>Developed a ROS–Unity communication workflow for collecting navigation and path-generation data for vision-language navigation experiments, using ROS to exchange robot and navigation information with the Unity simulation environment.</p>
-<div class="tech-line">Unity · Visual navigation · Dataset collection · Path generation</div>
+<div class="tech-line">Unity | Visual navigation | Dataset collection | Path generation</div>
 </div>
 </article>
 </div>
@@ -359,40 +396,66 @@
 <section class="section section-tint" id="experience">
 <div class="shell experience-layout">
 <div>
-<p class="section-kicker">Education &amp; experience</p>
-<h2 class="section-title">Academic training and robotics engineering experience</h2>
+<p class="section-kicker">Work Experience</p>
+<h2 class="section-title">Robotics research and engineering</h2>
 </div>
 <div class="timeline">
 <article class="timeline-item reveal">
-<div class="timeline-date">Jul–Aug 2026</div>
+<div class="timeline-date">Oct 2026 – Present</div>
 <div>
 <h3>Research Technician</h3>
-<p class="timeline-org">International Space Robotics Laboratory (ISR Lab), Skoltech · Moscow, Russia</p>
-<ul class="experience-bullets"><li>Designed a compact <strong>UART/radio communication protocol for a three-UAV swarm</strong>, incorporating error checking, delivery confirmation, message tracking, and efficient trajectory transmission for reliable communication independent of ROS.</li><li>Developed a <strong>Gazebo multi-robot simulation environment</strong> for task allocation and coordinated search-and-rescue experiments.</li></ul>
+<p class="timeline-org">International Space Robotics Laboratory, Skoltech | Moscow, Russia</p>
+<ul class="experience-bullets">
+<li>Developing a <strong>LiDAR–camera fusion pipeline for semantic 3D mapping</strong>, with the long-term goal of enabling collaborative SLAM and map sharing across multiple UAVs.</li>
+<li>Developing an <strong>agentic framework for humanoid manipulation</strong> that coordinates impedance-parameter optimization, evaluates interaction outcomes, and automatically builds an experience database to guide future parameter selection.</li>
+</ul>
 </div>
 </article>
 <article class="timeline-item reveal">
-<div class="timeline-date">2024–2026</div>
+<div class="timeline-date">Jul – Aug 2026</div>
 <div>
-<h3>MSc, Information Systems and Technology — Robotics Track</h3>
-<p class="timeline-org">Skolkovo Institute of Science and Technology (Skoltech) · Moscow, Russia</p>
-<p class="education-detail"><strong>CGPA:</strong> 3.94/4.00</p><p class="education-detail"><strong>Thesis:</strong> <em>Diffusion-Based Global Path Planning for UAV Swarm Navigation with Generative Impedance Control</em></p></div>
+<h3>Research Technician</h3>
+<p class="timeline-org">International Space Robotics Laboratory, Skoltech | Moscow, Russia</p>
+<ul class="experience-bullets">
+<li>Designed <strong>Gazebo simulation environments</strong> for multi-UAV task-allocation experiments in collaborative UAV research.</li>
+<li>Designed a compact <strong>UART/radio communication protocol for a three-UAV swarm</strong> with error checking, delivery confirmation, message tracking, and efficient trajectory transmission, independent of ROS.</li>
+<li>Integrated and tested <strong>UART radio modules</strong>, troubleshooting framing, encoding, and serial communication for multi-UAV search-and-rescue applications.</li>
+</ul>
+</div>
 </article>
 <article class="timeline-item reveal">
-<div class="timeline-date">2022–2024</div>
+<div class="timeline-date">Sep 2022 – Aug 2024</div>
 <div>
 <h3>Design and Automation Engineer</h3>
-<p class="timeline-org">NaqCoDE Technologies Pvt Ltd · Islamabad, Pakistan</p>
+<p class="timeline-org">NaqCoDE Technologies Pvt Ltd | Islamabad, Pakistan</p>
 <ul class="experience-bullets"><li><strong>Integrated and automated the fixed-wing UAV Modeling &amp; Simulation (M&amp;S) workflow</strong> using Python scripts for software execution, file handling, and data transfer, enabling input-file-driven analysis and improving efficiency across hundreds of simulation cases.</li><li><strong>Developed a Python-based stability analysis tool for fixed-wing UAVs</strong>, automating stability assessment across multiple aircraft designs and reducing the control team's workload by <strong>50%</strong>.</li><li><strong>Performed and automated UAV mission feasibility analysis</strong> using mission-synthesis software and a Python-based waypoint-to-mission-segment pipeline, enabling evaluation of mission performance across different design parameters and probabilistic cases.</li></ul></div>
 </article>
+</div>
+</div>
+</section>
+<section class="section shell experience-layout" id="education">
+<div>
+<p class="section-kicker">Education</p>
+<h2 class="section-title">Academic training</h2>
+</div>
+<div class="timeline">
 <article class="timeline-item reveal">
-<div class="timeline-date">2018–2022</div>
+<div class="timeline-date">Sep 2024 – Jun 2026</div>
+<div>
+<h3>MSc, Information Systems and Technology</h3>
+<p class="timeline-org">Skolkovo Institute of Science and Technology | Moscow, Russia</p>
+<p class="education-detail"><strong>Program:</strong> Engineering Systems (Robotics Track)</p>
+<p class="education-detail"><strong>CGPA:</strong> 3.95/4.00 | Diploma with Distinction</p>
+<p class="education-detail"><strong>Thesis:</strong> <em>Diffusion-Based Global Path Planning for UAV Swarm Navigation with Generative Impedance Control</em></p>
+</div>
+</article>
+<article class="timeline-item reveal">
+<div class="timeline-date">Sep 2018 – Jul 2022</div>
 <div>
 <h3>BSc, Aerospace Engineering</h3>
-<p class="timeline-org">Institute of Space Technology · Islamabad, Pakistan</p>
-<p class="education-detail"><strong>CGPA:</strong> 3.68/4.00 · Cum Laude Honors</p><p class="education-detail"><strong>Thesis:</strong> <em>Acoustic-Based Drone Detection via Deep Learning</em></p></div>
+<p class="timeline-org">Institute of Space Technology | Islamabad, Pakistan</p>
+<p class="education-detail"><strong>CGPA:</strong> 3.68/4.00 | Cum Laude Honors</p><p class="education-detail"><strong>Thesis:</strong> <em>Acoustic-Based Drone Detection via Deep Learning</em></p></div>
 </article>
-</div>
 </div>
 </section>
 <section class="section shell" id="skills">
@@ -403,8 +466,23 @@
 </div>
 </div>
 <div class="skill-groups">
-<div class="skill-group reveal"><h3>Hardware</h3><p>Operating Crazyflies · Soldering · UAV integration · Orange Pi · Raspberry Pi · ReSpeaker Mic Array · Ultrasonic sensors · Radio communication</p></div>
-<div class="skill-group reveal"><h3>Programming &amp; simulation</h3><p>Python · ROS 1 / ROS 2 · Gazebo · ArduPilot · MATLAB · Unity · Gym PyBullet</p></div>
+<div class="skill-group reveal"><h3>Programming &amp; Frameworks</h3><p>Python | C++ | MATLAB | ROS/ROS 2 | PyTorch</p></div>
+<div class="skill-group reveal"><h3>Perception &amp; Learning</h3><p>Diffusion models | Computer vision | Vision-language models (VLMs) | Retrieval-augmented generation (RAG) | Vision-based navigation</p></div>
+<div class="skill-group reveal"><h3>Planning &amp; Control</h3><p>A* | RRT* | Informed RRT* | Nonlinear model predictive control (NMPC) | Virtual impedance control | Artificial potential fields</p></div>
+<div class="skill-group reveal"><h3>Simulation &amp; Hardware</h3><p>Gazebo | Unity | PyBullet | ArduPilot | Crazyflie 2.0 | Intel RealSense | Orange Pi | Raspberry Pi | Vicon</p></div>
+</div>
+</section>
+<section class="section section-tint compact-section" id="awards">
+<div class="shell">
+<div class="section-head compact-head">
+<div><p class="section-kicker">Awards &amp; Scholarships</p><h2 class="section-title">Research and academic recognition</h2></div>
+</div>
+<div class="skill-groups">
+<div class="skill-group reveal"><h3>Top Paper Scholarship — Skoltech, 2025–2026</h3><p>Five-time recipient; repeated recognition for research-paper achievements.</p></div>
+<div class="skill-group reveal"><h3>Academic Excellence Scholarship — Skoltech, 2025–2026</h3></div>
+<div class="skill-group reveal"><h3>Merit Scholarship — Institute of Space Technology</h3><p>Awarded for top-5% academic standing across five semesters.</p></div>
+<div class="skill-group reveal"><h3>Incentive Award — Teknofest UAV Category, 2022</h3></div>
+</div>
 </div>
 </section>
 <section class="contact-section" id="contact">
@@ -422,7 +500,7 @@
 <footer class="footer">
 <div class="shell footer-inner">
 <span>© <span id="year"></span> Faryal Batool</span>
-<span>Robotics · UAV Autonomy · Safe Decision-Making</span>
+<span>Robotics | UAV Autonomy | Safe Decision-Making</span>
 </div>
 </footer>
 <script defer="" src="script.js"></script></body>
